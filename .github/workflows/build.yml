@@ -14,12 +14,12 @@ jobs:
           channel: stable
       - name: Unzip and build
         run: |
-          unzip -q razir_chess_manager_phase2.zip
-          cd razir_chess_manager
+          unzip -q crown_chess.zip
+          cd crown_chess
           flutter create --platforms=android --org uz.razir --project-name razir_chess_manager .
           flutter pub get
           flutter build apk --debug
       - uses: actions/upload-artifact@v4
         with:
-          name: razir-apk
-          path: razir_chess_manager/build/app/outputs/flutter-apk/app-debug.apk
+          name: crown-apk
+          path: crown_chess/build/app/outputs/flutter-apk/app-debug.apk
