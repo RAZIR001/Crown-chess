@@ -14,9 +14,10 @@ jobs:
           channel: stable
       - name: Unzip and build
         run: |
-          unzip -q crown_chess.zip
+          unzip -q -o crown_chess.zip
           cd crown_chess
-          flutter create --platforms=android --org uz.razir --project-name razir_chess_manager .
+          flutter create --platforms=android --org uz.crownchess --project-name crown_chess .
+          sed -i 's/android:label="[^"]*"/android:label="CROWN CHESS"/' android/app/src/main/AndroidManifest.xml
           flutter pub get
           flutter build apk --debug
       - uses: actions/upload-artifact@v4
