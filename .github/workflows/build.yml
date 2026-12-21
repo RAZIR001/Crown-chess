@@ -1,5 +1,7 @@
 name: Build APK
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -22,7 +24,9 @@ jobs:
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/' android/app/build.gradle.kts android/app/build.gradle 2>/dev/null || true
           flutter pub get
           flutter build apk --debug
-      - uses: actions/upload-artifact@v4
+      - name: Publish APK
+        uses: softprops/action-gh-release@v2
         with:
-          name: crown-apk
-          path: crown_chess/build/app/outputs/flutter-apk/app-debug.apk
+          tag_name: build-${{ github.run_number }}
+          name: CROWN CHESS build ${{ github.run_number }}
+          files: crown_chess/build/app/outputs/flutter-apk/app-debug.apk
