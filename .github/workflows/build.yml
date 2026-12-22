@@ -20,6 +20,7 @@ jobs:
           cd crown_chess
           flutter create --platforms=android --org uz.crownchess --project-name crown_chess .
           sed -i 's/android:label="[^"]*"/android:label="CROWN CHESS"/' android/app/src/main/AndroidManifest.xml
+          cp -r android_res/. android/app/src/main/res/
           sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' android/app/src/main/AndroidManifest.xml
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/' android/app/build.gradle.kts android/app/build.gradle 2>/dev/null || true
           flutter pub get
