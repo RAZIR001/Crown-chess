@@ -22,20 +22,24 @@ jobs:
           cp debug.keystore ~/.android/debug.keystore
           flutter create --platforms=android --org uz.crownchess --project-name crown_chess .
           sed -i 's/android:label="[^"]*"/android:label="CROWN CHESS"/' android/app/src/main/AndroidManifest.xml
-          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application#' android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES"/>\n    <application#' android/app/src/main/AndroidManifest.xml
           sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 23/; s/minSdkVersion flutter.minSdkVersion/minSdkVersion 23/' android/app/build.gradle.kts android/app/build.gradle 2>/dev/null || true
           flutter pub get
           mkdir -p ../out
-          flutter build apk --debug --target-platform android-arm64
-          cp build/app/outputs/flutter-apk/app-debug.apk ../out/crown-1-oddiy.apk
+          B=${{ github.run_number }}
+          flutter build apk --debug --target-platform android-arm64 --dart-define=BUILD_NUMBER=$B --dart-define=VARIANT=oddiy
+          cp build/app/outputs/flutter-apk/app-debug.apk ../out/crown-oddiy-arm64.apk
+          flutter build apk --debug --target-platform android-arm --dart-define=BUILD_NUMBER=$B --dart-define=VARIANT=oddiy
+          cp build/app/outputs/flutter-apk/app-debug.apk ../out/crown-oddiy-arm32.apk
           cp -r android_res/. android/app/src/main/res/
-          flutter build apk --debug --target-platform android-arm64
-          cp build/app/outputs/flutter-apk/app-debug.apk ../out/crown-2-ikonkali.apk
-          flutter build apk --debug --target-platform android-arm
-          cp build/app/outputs/flutter-apk/app-debug.apk ../out/crown-3-32bit.apk
+          flutter build apk --debug --target-platform android-arm64 --dart-define=BUILD_NUMBER=$B --dart-define=VARIANT=ikonkali
+          cp build/app/outputs/flutter-apk/app-debug.apk ../out/crown-ikonkali-arm64.apk
+          flutter build apk --debug --target-platform android-arm --dart-define=BUILD_NUMBER=$B --dart-define=VARIANT=ikonkali
+          cp build/app/outputs/flutter-apk/app-debug.apk ../out/crown-ikonkali-arm32.apk
       - name: Publish APK
         uses: softprops/action-gh-release@v2
         with:
           tag_name: build-${{ github.run_number }}
           name: CROWN CHESS build ${{ github.run_number }}
+          body_path: crown_chess/RELEASE_NOTES.txt
           files: out/*.apk
